@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Campus Ambassador – Student Engagement Hub</title>
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap');
+        
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #202124;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(-45deg, #4285f4, #34a853, #fbbc05, #ea4335);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+        
+        header h1 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease-out, float 6s ease-in-out infinite;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            padding: 40px 0;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+        
+        .intro p {
+            font-size: 1.2rem;
+            color: #5f6368;
+            animation: slideInUp 1s ease-out 0.7s both;
+        }
+        
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 20px 0 60px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            animation: fadeIn 0.8s ease-out both;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+        .card:nth-child(4) { animation-delay: 0.8s; }
+        .card:nth-child(5) { animation-delay: 1.0s; }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        
+        .card-header {
+            padding: 20px;
+            background: linear-gradient(to right, #f1f3f4, #e8eaed);
+            border-bottom: 1px solid #e8eaed;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover .card-header {
+            background: linear-gradient(to right, #e8f0fe, #d2e3fc);
+        }
+        
+        .card-header h3 {
+            font-family: 'Google Sans', sans-serif;
+            color: #202124;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover .card-header h3 {
+            color: #1a73e8;
+            transform: translateX(5px);
+        }
+        
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .qr-code {
+            width: 180px;
+            height: 180px;
+            background-color: #f1f3f4;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover .qr-code {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .qr-code::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0));
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        .card:hover .qr-code::after {
+            opacity: 1;
+            transform: rotate(30deg) translateY(-30%);
+        }
+        
+        .qr-code img {
+            max-width: 100%;
+            max-height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .card-description {
+            margin: 15px 0;
+            color: #5f6368;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover .card-description {
+            color: #202124;
+        }
+        
+        /* Button Styles - Google Material Design */
+        .btn {
+            display: inline-block;
+            background-color: #4285f4;
+            color: white;
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .btn:hover {
+            background-color: #1a73e8;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn:hover::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+        
+        /* Button Color Variations */
+        .btn-red {
+            background-color: #ea4335;
+        }
+        
+        .btn-red:hover {
+            background-color: #d33426;
+        }
+        
+        .btn-green {
+            background-color: #34a853;
+        }
+        
+        .btn-green:hover {
+            background-color: #2d9346;
+        }
+        
+        .btn-yellow {
+            background-color: #fbbc05;
+            color: #202124;
+        }
+        
+        .btn-yellow:hover {
+            background-color: #f2b600;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #202124;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #4285f4, #34a853, #fbbc05, #ea4335);
+        }
+        
+        footer p {
+            margin: 10px 0;
+            color: #9aa0a6;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        footer a {
+            color: #8ab4f8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        footer a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #8ab4f8;
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        
+        footer a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        
+        footer a:hover {
+            color: #aecbfa;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            margin-right: 20px;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .logo img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Header Animation Elements */
+        .header-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+        
+        .circle-1 {
+            width: 150px;
+            height: 150px;
+            background: #fbbc05;
+            top: -30px;
+            left: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .circle-2 {
+            width: 80px;
+            height: 80px;
+            background: #ea4335;
+            bottom: 20px;
+            right: 15%;
+            animation: float 6s ease-in-out infinite 1s;
+        }
+        
+        .circle-3 {
+            width: 120px;
+            height: 120px;
+            background: #4285f4;
+            top: 40%;
+            right: 5%;
+            animation: float 7s ease-in-out infinite 0.5s;
+        }
+        
+        /* Pulse Icon Animation */
+        .pulse-icon {
+            margin: 30px auto 0;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        .arrow-down {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin-left: -10px;
+            border-left: 3px solid #4285f4;
+            border-bottom: 3px solid #4285f4;
+            transform: rotate(-45deg);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) rotate(-45deg);
+            }
+            40% {
+                transform: translateY(10px) rotate(-45deg);
+            }
+            60% {
+                transform: translateY(5px) rotate(-45deg);
+            }
+        }
+        
+        /* Card Animation Enhancements */
+        .card:nth-child(odd):hover {
+            transform: translateY(-10px) rotate(1deg) scale(1.02);
+        }
+        
+        .card:nth-child(even):hover {
+            transform: translateY(-10px) rotate(-1deg) scale(1.02);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .intro p {
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                animation-delay: 0.2s !important;
+            }
+            
+            .card:hover {
+                transform: translateY(-5px) scale(1.01);
+            }
+            
+            .circle-1 {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .circle-2 {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .circle-3 {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="logo.jpeg" alt="College Logo">
+                </div>
+                <h1>Google Campus Ambassador Resource Hub</h1>
+            </nav>
+            <div class="header-animation">
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="circle circle-3"></div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Intro Section -->
+    <section class="intro container">
+        <p>Welcome! Here you'll find all QR codes and links to participate in activities, access resources, and engage with our campus programs.</p>
+        <div class="pulse-icon">
+            <i class="arrow-down"></i>
+        </div>
+    </section>
+    
+    <!-- Card Grid Section -->
+    <section class="container">
+        <div class="card-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Personality Quiz</h3>
+                </div>
+                <div class="card-body">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=17" alt="QR Code for Personality Quiz">
+                    </div>
+                    <p class="card-description">Ask me 5 short and simple, multiple choice questions about my personality, one by one, and then tell me what famous artist or designer I am most like.</p>
+                    <a href="https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=17" class="btn">Take Quiz</a>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Party Planner</h3>
+                </div>
+                <div class="card-body">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=16" alt="QR Code for Party Planner">
+                    </div>
+                    <p class="card-description">Help me plan a small, festive get-together for 5 friends at home. Suggest a simple menu, a music playlist theme, and one fun game we can play.</p>
+                    <a href="https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=16" class="btn btn-red">Plan Party</a>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Movie Myth Buster</h3>
+                </div>
+                <div class="card-body">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=15" alt="QR Code for Movie Myth Buster">
+                    </div>
+                    <p class="card-description">Pick a popular historical movie (Bollywood/Tollywood etc.) and point out three major historical inaccuracies in a fun, myth-busting way.</p>
+                    <a href="https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=15" class="btn btn-green">Bust Myths</a>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Weekend Getaway</h3>
+                </div>
+                <div class="card-body">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=14" alt="QR Code for Weekend Getaway">
+                    </div>
+                    <p class="card-description">I have a week-long break. Suggest a location where I can go with my friends for a weekend getaway.</p>
+                    <a href="https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=14" class="btn btn-yellow">Find Getaway</a>
+                </div>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Festive Decor</h3>
+                </div>
+                <div class="card-body">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=13" alt="QR Code for Festive Decor">
+                    </div>
+                    <p class="card-description">The festive season is here. Suggest 5 creative and eco-friendly ways to decorate my home or hostel room to give it a festive vibe.</p>
+                    <a href="https://aiskillshouse.com/student/qr-mediator.html?uid=4149&promptId=13" class="btn">Get Ideas</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <p>Organized by SREE SANJAY ATMAKURI, Google Campus Ambassador</p>
+            <p>Contact: <a href="mailto:sanjayatmakuri14@gmail.com">sanjayatmakuri14@gmail.com</a></p>
+        </div>
+    </footer>
+</body>
+</html>
